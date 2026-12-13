@@ -13,6 +13,9 @@ class Rhino(arcade.Sprite):
 
     def update(self):
         if self.active == True:
+
+            # self.part_x =
+
             self.center_x += self.change_x
             self.center_y += self.change_y
             self.angle += self.change_angle
@@ -25,6 +28,8 @@ class Game(arcade.Window):
         self.green = Rhino()
         self.left_pressed = False
         self.right_pressed = False
+        self.up_pressed = False
+        self.down_pressed = False
 
     def setup(self):
         self.green.center_x = 90
@@ -49,12 +54,34 @@ class Game(arcade.Window):
             self.left_pressed = False
             self.green.change_angle = -2.9
 
+        if symbol == arcade.key.UP:
+            self.up_pressed = True
+            self.down_pressed = False
+
+            self.green.change_x = 4
+            self.green.change_y = 4
+
+        if symbol == arcade.key.DOWN:
+            self.up_pressed = False
+            self.down_pressed = True
+            self.green.change_x = -4
+            self.green.change_y = -4
+
 
     def on_key_release(self, symbol: int, modifiers: int):
         if symbol == arcade.key.LEFT and not self.right_pressed:
             self.green.change_angle = 0
         if symbol == arcade.key.RIGHT and not self.left_pressed:
             self.green.change_angle = 0
+
+        if symbol == arcade.key.UP and not self.down_pressed:
+            self.green.change_x = 0
+            self.green.change_y = 0
+
+        if symbol == arcade.key.DOWN and not self.up_pressed:
+            self.green.change_x = 0
+            self.green.change_y = 0
+
 
 window = Game(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE)
 window.setup()
