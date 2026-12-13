@@ -6,25 +6,57 @@ SCREEN_WIDTH = 1200
 SCREEN_HEIGHT = 700
 SCREEN_TITLE = "KPop Demon Hunters"
 
+class Rhino(arcade.Sprite):
+    def __init__(self):
+        super().__init__("images/green.png", 0.12)
+        self.active = True
+
+    def update(self):
+        if self.active == True:
+            self.center_x += self.change_x
+            self.center_y += self.change_y
+            self.angle += self.change_angle
+
 
 class Game(arcade.Window):
-    def __init__(self):
-        super().__init__()
+    def __init__(self, width, height, title):
+        super().__init__(width, height, title)
+        self.background = arcade.load_texture("images/background.png")
+        self.green = Rhino()
+        self.left_pressed = False
+        self.right_pressed = False
 
     def setup(self):
-        pass
+        self.green.center_x = 90
+        self.green.center_y = 190
 
     def update(self, delta_time: float):
-        pass
+        self.green.update()
 
     def on_draw(self):
-        pass
+        self.clear((255, 255, 255))
+        arcade.draw_texture_rectangle(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, SCREEN_WIDTH, SCREEN_HEIGHT, self.background)
+        self.green.draw()
 
     def on_key_press(self, symbol: int, modifiers: int):
-        pass
+        if symbol == arcade.key.LEFT:
+            self.left_pressed = True
+            self.right_pressed = False
+            self.green.change_angle = 2.9
+
+        if symbol == arcade.key.RIGHT:
+            self.right_pressed = True
+            self.left_pressed = False
+            self.green.change_angle = -2.9
+
 
     def on_key_release(self, symbol: int, modifiers: int):
-        pass
+        if symbol == arcade.key.LEFT and not self.right_pressed:
+            self.green.change_angle = 0
+        if symbol == arcade.key.RIGHT and not self.left_pressed:
+            self.green.change_angle = 0
 
-window = arcade.Window()
+window = Game(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE)
+window.setup()
+
 arcade.run()
